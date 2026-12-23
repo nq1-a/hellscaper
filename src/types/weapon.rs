@@ -27,11 +27,11 @@ impl Bias for MeleeWeapon {
     fn bias(&self) -> i32 {
         match self {
             Self::hands      => -4,
-            Self::knife      => -3,
-            Self::machete    => -2,
-            Self::hatchet    =>  0,
-            Self::blunt_misc =>  1,
+            Self::knife      => -2,
+            Self::machete    => -1,
+            Self::blunt_misc => -1,
             Self::flail_s    =>  1,
+            Self::hatchet    =>  1,
             Self::sharp_misc =>  1,
             Self::shortsword =>  1,
             Self::axe        =>  2,
