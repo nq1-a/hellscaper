@@ -1,7 +1,7 @@
 use rand::Rng;
 
 use crate::{Context, Error};
-use crate::commands::character::get_char;
+use crate::commands::character::{get_char, sup_char};
 use crate::types::{
     traits::Bias,
     chr::{Character, Stats},
@@ -35,8 +35,9 @@ async fn wroll(
     // Update bar using stats
     let mut valid: bool = false;
     let mut chr_name: String = String::new();
+    let iden_cl = iden_c.to_lowercase();
 
-    if let Some(chr) = get_char(&ctx.data(), author, iden_c.to_lowercase()) {
+    if let Some(chr) = get_char(&ctx.data(), author, iden_cl.clone()) {
         valid = true;
         let mut chr_u: Character = chr;
         bar -= stat_cons(&mut chr_u.stats);
@@ -59,7 +60,10 @@ async fn wroll(
 
     // NAT
     let nat_min: bool = roll <= 1 + n1_bar;
-    let nat: bool = nat_min || roll == 20;
+    let nat_max: bool = roll == 20;
+    let nat: bool = nat_min || nat_max;
+
+    if nat_max {sup_char(&ctx.data(), author, iden_cl, settings.bns_cool);}
 
     // Build message
     // FIXME: This looks like dogshit
@@ -89,6 +93,7 @@ async fn wroll(
     "parkour",
     "roll",
     "shoot",
+    "sneak",
 ))]
 pub async fn random(_ctx: Context<'_>) -> Result<(), Error> {Ok(())}
 
@@ -169,6 +174,7 @@ pub async fn shoot(
             tail_msg: &format!(", weapon: {:?}", weapon),
             pre_bias: 0,
             n1_bar_d: 0,
+            bns_cool: 100,
         }
     ).await;
 }
@@ -210,6 +216,7 @@ pub async fn learn(
             tail_msg: "",
             pre_bias: 0,
             n1_bar_d: 0,
+            bns_cool: 50,
         }
     ).await;
 }
@@ -250,6 +257,7 @@ async fn blast(
             tail_msg: "",
             pre_bias: 0,
             n1_bar_d: 0,
+            bns_cool: 200,
         }
     ).await;
 }
@@ -271,13 +279,14 @@ pub async fn clash(
         |c, ad, n1_bar, aux_bias| match c {
             'A' => {*ad += 1; 0},
             'D' => {*ad -= 1; 0},
-            'd' => {*n1_bar += 3; *aux_bias += 1; 0},
-            'r' => -2,
+            'd' => {*n1_bar += 3; *aux_bias -= 1; 0},
+            'p' =>  3,
             't' =>  3,
             'i' =>  4,
             _   =>  0
         },
         |stats| stats.agility / 2 +
+                stats.resilience / 2 +
                 stats.strength +
                 stats.skill("dexterity") / 2 +
                 stats.skill("wisdom") / 2,
@@ -290,6 +299,7 @@ pub async fn clash(
             tail_msg: &format!(", weapon: {:?}", weapon),
             pre_bias: weapon.bias(),
             n1_bar_d: 2,
+            bns_cool: 150,
         }
     ).await;
 }
@@ -310,23 +320,65 @@ pub async fn parkour(
         flags,
         character,
         |c, _ad, _n1_bar, _aux_bias| match c {
+            'g' => -2,
             't' =>  3,
             'w' =>  3,
             'd' =>  4,
             _   =>  0
         },
         |stats| stats.agility +
-                stats.strength / 3 +
+                stats.strength / 2 +
                 stats.skill("dexterity") / 2,
         WRoll {
             init_bar: epsilon as i32,
             crit_msg: "CLEAR!",
-            succ_msg: "CLEAR",
+            succ_msg: "PASS",
             fail_msg: "MISS",
             fumb_msg: "SLIP",
             tail_msg: "",
             pre_bias: 0,
             n1_bar_d: 0,
+            bns_cool: 150,
+        }
+    ).await;
+}
+
+#[poise::command(
+    slash_command,
+    description_localized("en-US", "Get around without being noticed")
+)]
+pub async fn sneak(
+    ctx: Context<'_>,
+    #[description = "The unique ID of your character"] character: String,
+    #[description = "List of modifiers to your action"] flags: String,
+) -> Result<(), Error> {
+    return wroll(
+        ctx,
+        flags,
+        character,
+        |c, _ad, _n1_bar, _aux_bias| match c {
+            'd' => -3,
+            'c' => -2,
+            'l' =>  3,
+            'p' =>  3,
+            _   =>  0
+        },
+        |stats| stats.agility / 2 +
+                stats.charisma +
+                stats.intelligence / 2 +
+                stats.skill("dexterity") / 2 +
+                stats.skill("elusion") +
+                stats.skill("wisdom") / 2,
+        WRoll {
+            init_bar: 10,
+            crit_msg: "CLEAR!",
+            succ_msg: "PASS",
+            fail_msg: "MISS",
+            fumb_msg: "NAILED",
+            tail_msg: "",
+            pre_bias: 0,
+            n1_bar_d: 0,
+            bns_cool: 50,
         }
     ).await;
 }

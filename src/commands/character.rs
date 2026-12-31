@@ -44,6 +44,24 @@ pub fn upd_char(
     } else {return false;}
 }
 
+pub fn sup_char(
+    data: &Data,
+    user: u64,
+    iden: String,
+    amount: u64,
+) {
+    let mut characters = data.characters.lock().unwrap();
+
+    if !characters.contains_key(&user) {
+        characters.insert(user, HashMap::new());
+    };
+
+    let cl = characters.get_mut(&user).unwrap();
+    if let Some(c) = cl.get_mut(&iden) {
+        c.style += amount;
+    }
+}
+
 #[poise::command(slash_command, subcommands(
     "new",
     "list",
@@ -138,7 +156,8 @@ async fn new(
             iden_c,
             Character {
                 name,
-                stats
+                stats,
+                ..Default::default()
             }
         );
     }
@@ -167,9 +186,10 @@ async fn view(
     let view: String = if let Some(mut c) = get_char(&ctx.data(), target, iden.clone()) {
         let v = c.stats.view_skills();
 
-        format!("**{}** ({}){}\n\n{}\n\n{}",
+        format!("**{}** ({})\n{} STYLE{}\n\n{}\n\n{}",
             c.name,
             iden,
+            c.style,
             if c.stats.sum() > 2 {"\nOVERRIDE"} else {""},
             c.stats,
             v,

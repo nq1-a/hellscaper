@@ -9,6 +9,7 @@ Flags:
 - **S**cant debris (advantage)
 - **C**ombustive (+2 evisceration chance)
 - **f**ar (-5)
+- **o**pen (0)
 - **t**argeted (+3)
 - **n**ear (+6)
 
@@ -19,3 +20,5 @@ Stat bonuses:
 Skill bonuses:
 - Elusion (1)
 - Wisdom (1/2)
+
+Style reward: 200

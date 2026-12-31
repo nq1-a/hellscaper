@@ -10,7 +10,7 @@ const SKILLS: &[&str] = &[
     "wisdom",
 ];
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Stats {
     pub agility: i32,
     pub charisma: i32,
@@ -107,8 +107,10 @@ impl Display for Stats {
     }
 }
 
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Character {
     pub name: String,
     pub stats: Stats,
+    pub style: u64,
 }

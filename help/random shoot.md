@@ -38,3 +38,5 @@ Stat bonuses:
 Skill bonuses:
 - Dexterity (1)
 - Wisdom (1/2)
+
+Style reward: 100

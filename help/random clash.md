@@ -11,15 +11,19 @@ Note that vantage is only valid if the number is higher than or equal to the opp
 Flags:
 - **A**dvantage
 - **D**isadvantage
-- **d**amaged weapon (+3 fumble chance, +1 base)
-- **r**eplinished (-2)
+- **d**amaged weapon (+3 fumble chance, -1 base)
+- **o**pen (0)
+- **p**inned (+3)
 - **t**ired (+3)
 - d**i**soriented (+4)
 
 Stat bonuses:
 - Agility (1/2)
+- Resilience (1/2)
 - Strength (1)
 
 Skill bonuses:
 - Dexterity (1/2)
 - Wisdom (1/2)
+
+Style reward: 150

@@ -11,6 +11,7 @@ Flags:
 - **g**uidance after a failure (-3)
 - **e**xtension of an existing skill (-2)
 - on a **s**timulant (-2)
+- **o**pen (0)
 - on an **p**sychedelic/opioid (+2)
 - **d**runk/on a depressant (+3)
 - **t**emporary mental impairment (+3)
@@ -21,3 +22,5 @@ Stat bonuses:
 
 Skill bonuses:
 - Wisdom (1)
+
+Style reward: 50
