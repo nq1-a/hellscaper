@@ -18,6 +18,7 @@ For any given character, each stat can range from -4 to 4:
 and they must sum to 2 unless the override flag is deliberately selected (which should only be done in special cases).
 In addition to intrinsic characteristics, there exist **skills** which can be improved upon over time. These are as follows:
 - **Dexterity**, or precision of a character's movements;
-- **elusion**, or ability to avoid certain obstacles;
+- **elusion**, or ability to avoid obstacles;
+- **performance**, or control over others' perception of you;
 - and **wisdom**, or capacity of the brain to adapt information using known patterns.
 For information on how these skills can be improved, see `/help character skillup`.

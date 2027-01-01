@@ -289,6 +289,7 @@ pub async fn clash(
                 stats.resilience / 2 +
                 stats.strength +
                 stats.skill("dexterity") / 2 +
+                stats.skill("performance") / 2 +
                 stats.skill("wisdom") / 2,
         WRoll {
             init_bar: 11,
@@ -368,7 +369,7 @@ pub async fn sneak(
                 stats.intelligence / 2 +
                 stats.skill("dexterity") / 2 +
                 stats.skill("elusion") +
-                stats.skill("wisdom") / 2,
+                stats.skill("performance"),
         WRoll {
             init_bar: 10,
             crit_msg: "CLEAR!",

@@ -20,6 +20,6 @@ Stat bonuses:
 Skill bonuses:
 - Dexterity (1/2)
 - Elusion (1)
-- Wisdom (1/2)
+- Performance (1)
 
 Style bonus: 50
